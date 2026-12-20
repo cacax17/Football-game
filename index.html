@@ -25,33 +25,47 @@ input,select{width:100%;background:#101815;color:var(--text);border:1px solid #4
 .tabs button.active{background:#35513f;color:#fff;border-color:#5b8b69}
 .hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:10px}.bar{height:7px;background:#34433a;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 .badge{border:1px solid #53664f;border-radius:7px;padding:3px 7px;font-size:11px;color:var(--green)}
+/* Match report modal */
+.match-overlay{position:fixed;inset:0;z-index:1000;background:rgba(3,8,6,.78);backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.match-modal{width:min(100%,520px);max-height:92dvh;overflow:auto;background:linear-gradient(155deg,#202d26,#121a16 72%);border:1px solid #526b5a;border-radius:24px;box-shadow:0 28px 90px #000b;padding:20px;animation:matchIn .22s ease-out}
+@keyframes matchIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.match-kicker{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.12em;font-weight:800}
+.match-status{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.match-status.win{background:#214b35;color:#8ce0ad}.match-status.draw{background:#4a4128;color:#f0d18a}.match-status.loss{background:#4b2929;color:#f0a0a0}
+.scoreboard{margin:17px 0 15px;padding:18px 10px;background:linear-gradient(120deg,#26382d,#19251e);border:1px solid #3d5545;border-radius:18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.score-team{min-width:0}.score-crest{width:42px;height:42px;margin:0 auto 8px;border-radius:13px;background:#31483a;border:1px solid #58715f;display:grid;place-items:center;color:#a5e0b9;font-weight:900;font-size:13px}.score-team b{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}.score-mid{font-size:30px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.score-mid small{display:block;font-size:9px;color:var(--muted);letter-spacing:.15em;font-weight:800;margin-top:2px}
+.match-player{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;background:#26352c;border:1px solid #405646;margin:12px 0}.match-player strong{font-size:14px}.match-rating{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.match-rating small{display:block;font-size:9px;text-align:right;color:var(--muted);letter-spacing:.1em}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.match-stat{padding:12px;border-radius:13px;background:#17221c;border:1px solid #2e4035}.match-stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.match-stat b{font-size:17px}.match-section-title{font-size:12px;letter-spacing:.1em;color:#b8c8bd;font-weight:850;margin:17px 0 8px}.match-events{display:flex;flex-wrap:wrap;gap:7px}.match-event{border:1px solid #3b4c41;background:#1a2820;border-radius:9px;padding:7px 9px;font-size:11px;color:#dce7df}.match-modal .btn{margin-top:16px}
+.home-hero{background:linear-gradient(125deg,#243a2d,#17231c 70%);border:1px solid #47614e;border-radius:22px;padding:17px;margin:14px 0;position:relative;overflow:hidden}
+.home-hero:after{content:"⚽";position:absolute;right:9px;top:5px;font-size:88px;opacity:.07;transform:rotate(-18deg)}
+.eyebrow{font-size:10px;letter-spacing:.15em;color:#a8c9b1;font-weight:850}.next-match{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:16px 0 10px}.next-team{min-width:0}.next-team .crest{margin:0 auto 7px;width:43px;height:43px}.next-team b{display:block;font-size:12px;line-height:1.25}.vs{font-weight:900;color:#a9b9ad;font-size:14px}.hero-meta{font-size:11px;color:#b8c8bd;text-align:center}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.quick-link{background:#1b2921;border:1px solid #35483b;border-radius:13px;padding:11px 4px;text-align:center;color:#dce8df;font-size:10px;font-weight:750}.quick-link span{display:block;font-size:20px;margin-bottom:4px}.mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini-kpi{background:#142019;border:1px solid #2d4033;border-radius:12px;padding:10px}.mini-kpi b{display:block;font-size:20px}.mini-kpi span{font-size:10px;color:var(--muted)}.form-dots{display:flex;gap:6px}.form-dot{width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:900;background:#344239}.form-dot.win{background:#24583a;color:#a4edbd}.form-dot.draw{background:#574b29;color:#f1d78d}.form-dot.loss{background:#592f31;color:#f4a5a5}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.text-link{background:none;border:0;color:var(--green);font-size:11px;font-weight:800;padding:5px}.bottom-nav{position:sticky;bottom:8px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#101915ed;backdrop-filter:blur(12px);border:1px solid #3a4b40;border-radius:17px;padding:7px;margin:18px 0 8px;box-shadow:0 8px 28px #0007}.bottom-nav button{background:transparent;border:0;color:#9eada3;border-radius:10px;padding:7px 2px;font-size:10px;font-weight:750}.bottom-nav button.active{background:#2a4433;color:#a5e5b8}.bottom-nav span{display:block;font-size:17px;margin-bottom:2px}.fixture-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #2c3b32}.fixture-row:last-child{border:0}.fixture-opponent{display:flex;align-items:center;gap:9px;min-width:0}.fixture-opponent .crest{width:34px;height:34px;border-radius:10px;font-size:11px}.fixture-opponent b{font-size:13px}.table-row{display:grid;grid-template-columns:25px 1fr 28px 28px 32px;gap:6px;align-items:center;padding:9px 2px;border-bottom:1px solid #2b3a31;font-size:11px}.table-row.head{color:var(--muted);font-weight:800}.table-row .club-cell{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.table-row.me{background:#23392b;border-radius:8px;color:#b5ebc5}.news-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #2c3b32}.news-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#27382d;flex-shrink:0}.news-item b{display:block;font-size:12px}.news-item small{font-size:10px;color:var(--muted)}
 footer{padding:20px 4px;color:#809087;font-size:11px;text-align:center}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.app{padding:13px 12px 28px}h1{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand">FOOTBALL <span>LIFE</span></div><div class="tag">MOBİL PROTOTİP v0.1</div></header>
+<header><div class="brand">FOOTBALL <span>LIFE</span></div><div class="tag">MOBİL PROTOTİP v0.2</div></header>
 <main id="app"></main>
-<footer>Football Life · İlk oynanabilir prototip · Kayıt bu cihazın tarayıcısında tutulur.</footer>
+<footer>Football Life · Oyuncu kariyeri simülasyonu · Kayıt bu cihazın tarayıcısında tutulur.</footer>
 </div>
 <script>
 const $=s=>document.querySelector(s);
 const leagues=[
- {country:"İngiltere",league:"Premier League",clubs:[["Arsenal",91,90,420],["Liverpool",92,91,430],["Chelsea",87,86,340],["Aston Villa",82,82,210],["Brighton",78,80,160]]},
- {country:"İngiltere",league:"Championship",clubs:[["Leeds United",76,77,85],["Burnley",75,76,80]]},
- {country:"İspanya",league:"La Liga",clubs:[["Real Madrid",98,98,500],["Barcelona",96,96,460],["Atlético Madrid",91,91,300],["Real Sociedad",82,83,150]]},
- {country:"İspanya",league:"Segunda División",clubs:[["Espanyol",75,76,65],["Real Valladolid",72,73,55]]},
- {country:"Almanya",league:"Bundesliga",clubs:[["Bayern Münih",98,98,500],["Borussia Dortmund",91,92,280],["RB Leipzig",87,88,230],["Eintracht Frankfurt",82,83,150]]},
- {country:"Almanya",league:"2. Bundesliga",clubs:[["Hamburg",76,77,65],["Schalke 04",74,75,60]]},
- {country:"İtalya",league:"Serie A",clubs:[["Inter",94,94,350],["Juventus",92,92,330],["AC Milan",91,91,310],["Atalanta",86,87,210]]},
- {country:"İtalya",league:"Serie B",clubs:[["Sampdoria",72,73,55],["Palermo",74,75,60]]},
- {country:"Fransa",league:"Ligue 1",clubs:[["Paris Saint-Germain",98,98,500],["Monaco",86,87,190],["Lille",83,84,150],["Lyon",84,84,160]]},
- {country:"Fransa",league:"Ligue 2",clubs:[["Saint-Étienne",75,76,65],["Bordeaux",70,72,45]]},
- {country:"Türkiye",league:"Süper Lig",clubs:[["Galatasaray",84,85,140],["Fenerbahçe",84,85,140],["Beşiktaş",80,81,105],["Trabzonspor",76,77,75],["Başakşehir",73,75,65]]},
- {country:"Türkiye",league:"1. Lig",clubs:[["Kocaelispor",68,70,35],["Sakaryaspor",65,67,28]]},
- {country:"Hollanda",league:"Eredivisie",clubs:[["PSV",86,88,190],["Ajax",85,88,180],["Feyenoord",84,86,170],["AZ",79,82,110]]},
- {country:"Hollanda",league:"Eerste Divisie",clubs:[["Willem II",69,71,35],["ADO Den Haag",68,70,32]]}
+ {country:"İngiltere",league:"Premier League",clubs:[["Arsenal",91,90,420],["Liverpool",92,91,430],["Manchester City",97,97,520],["Chelsea",87,86,340],["Manchester United",88,87,350],["Aston Villa",82,82,210],["Tottenham",86,86,300],["Newcastle United",85,85,280],["Brighton",78,80,160],["West Ham",80,80,190]]},
+ {country:"İngiltere",league:"Championship",clubs:[["Leeds United",76,77,85],["Burnley",75,76,80],["Sheffield United",72,74,65],["Norwich City",73,74,68],["Middlesbrough",72,73,62],["Coventry City",71,73,60]]},
+ {country:"İspanya",league:"La Liga",clubs:[["Real Madrid",98,98,500],["Barcelona",96,96,460],["Atlético Madrid",91,91,300],["Athletic Bilbao",84,85,175],["Real Sociedad",82,83,150],["Villarreal",84,85,180],["Real Betis",82,83,155],["Sevilla",83,83,165],["Girona",80,82,140]]},
+ {country:"İspanya",league:"Segunda División",clubs:[["Espanyol",75,76,65],["Real Valladolid",72,73,55],["Levante",70,72,48],["Elche",70,72,48],["Zaragoza",69,71,45]]},
+ {country:"Almanya",league:"Bundesliga",clubs:[["Bayern Münih",98,98,500],["Borussia Dortmund",91,92,280],["Bayer Leverkusen",92,93,290],["RB Leipzig",87,88,230],["VfB Stuttgart",85,86,190],["Eintracht Frankfurt",82,83,150],["Freiburg",80,82,125],["Wolfsburg",79,81,125],["Borussia Mönchengladbach",78,80,115]]},
+ {country:"Almanya",league:"2. Bundesliga",clubs:[["Hamburg",76,77,65],["Schalke 04",74,75,60],["Hertha Berlin",72,74,58],["Hannover 96",71,73,55],["Fortuna Düsseldorf",73,74,60]]},
+ {country:"İtalya",league:"Serie A",clubs:[["Inter",94,94,350],["Juventus",92,92,330],["AC Milan",91,91,310],["Napoli",91,92,310],["Roma",87,88,240],["Lazio",86,87,220],["Atalanta",86,87,210],["Fiorentina",83,85,175],["Bologna",82,84,160]]},
+ {country:"İtalya",league:"Serie B",clubs:[["Sampdoria",72,73,55],["Palermo",74,75,60],["Parma",74,76,65],["Bari",69,71,45],["Cremonese",70,72,48]]},
+ {country:"Fransa",league:"Ligue 1",clubs:[["Paris Saint-Germain",98,98,500],["Monaco",86,87,190],["Lille",83,84,150],["Olympique Marseille",87,88,210],["Lyon",84,84,160],["Nice",82,84,145],["Lens",81,83,135],["Rennes",82,84,145],["Strasbourg",78,80,110]]},
+ {country:"Fransa",league:"Ligue 2",clubs:[["Saint-Étienne",75,76,65],["Bordeaux",70,72,45],["Caen",68,70,40],["Auxerre",71,73,52],["Metz",70,72,48]]},
+ {country:"Türkiye",league:"Süper Lig",clubs:[["Galatasaray",90,91,220],["Fenerbahçe",89,90,215],["Beşiktaş",84,85,155],["Trabzonspor",82,83,135],["Başakşehir",78,80,95],["Samsunspor",75,77,72],["Göztepe",73,75,62],["Kasımpaşa",72,74,58],["Rizespor",71,73,55],["Konyaspor",70,72,52]]},
+ {country:"Türkiye",league:"1. Lig",clubs:[["Kocaelispor",72,74,45],["Sakaryaspor",69,71,38],["Ankaragücü",70,72,42],["Erzurumspor",67,69,32],["Boluspor",66,68,30],["Amedspor",68,70,35]]},
+ {country:"Hollanda",league:"Eredivisie",clubs:[["PSV",90,92,230],["Ajax",88,90,220],["Feyenoord",89,91,225],["AZ",82,84,135],["Twente",80,83,125],["Utrecht",78,81,105],["Go Ahead Eagles",74,77,75],["Heerenveen",75,78,80]]},
+ {country:"Hollanda",league:"Eerste Divisie",clubs:[["Willem II",69,71,35],["ADO Den Haag",68,70,32],["NAC Breda",68,70,34],["De Graafschap",67,69,30],["Roda JC",66,68,28]]}
 ];
 const positions=["Kaleci","Stoper","Sağ bek","Sol bek","Ön libero","Merkez orta saha","On numara","Sağ kanat","Sol kanat","Santrafor"];
 const styles={
@@ -68,6 +82,7 @@ const styles={
 };
 const attrNames=["Bitiricilik","Şut","Pas","İlk kontrol","Dribbling","Markaj","Top kapma","Kafa vuruşu","Vizyon","Kararlar","Topsuz alan","Pozisyon alma","Hız","Hızlanma","Dayanıklılık","Güç","Çeviklik","Sıçrama"];
 let state=load();
+if(state&&state.player){const p=state.player;p.starts??=0;p.subApps??=0;p.minutes??=0;p.yellows??=0;p.reds??=0;p.apps??=0;p.goals??=0;p.assists??=0;state.matchday??=0;state.results??=[];state.activePage??="home";}
 function load(){try{return JSON.parse(localStorage.getItem("fl_proto_save"))}catch(e){return null}}
 function save(){localStorage.setItem("fl_proto_save",JSON.stringify(state))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -104,7 +119,7 @@ function createPlayer(){
  "Çizgi kalecisi":["Pozisyon alma","Çeviklik"],"Libero kaleci":["Pas","Hız","Kararlar"]
  }[style]||[];
  boost.forEach(n=>attrs[n]=Math.min(18,attrs[n]+3));
- state={player:{name,nation,position:pos,style,age:18,overall:60,potential:120+Math.floor(Math.random()*71),attributes:attrs,goals:0,assists:0,apps:0,season:1},offers:generateOffers(nation,pos,60),club:null,history:[],achievements:[],cash:0};
+ state={player:{name,nation,position:pos,style,age:18,overall:60,potential:120+Math.floor(Math.random()*71),attributes:attrs,goals:0,assists:0,apps:0,starts:0,subApps:0,minutes:0,yellows:0,reds:0,season:1},offers:generateOffers(nation,pos,60),club:null,history:[],achievements:[],cash:0};
  save();render();
 }
 function generateOffers(nation,pos,ovr){
@@ -131,34 +146,108 @@ function offersScreen(){
 }
 function rerollOffers(){state.offers=generateOffers(state.player.nation,state.player.position,state.player.overall);save();render()}
 function sign(i){let o=state.offers[i];if(!o)return;state.club=o;state.cash=0;state.history.push({event:"İlk profesyonel sözleşme",club:o.name,season:1});save();render()}
-function dashboard(){
- const p=state.player,c=state.club;
- $("#app").innerHTML=`<div class="offer-top"><div><div class="tag">SEZON ${p.season}</div><h1 style="margin-top:12px">Kariyer merkezi</h1><p class="sub">Profesyonel kariyerin başladı.</p></div><button class="btn ghost" style="width:auto;margin:0" onclick="resetGame()">Yeni kariyer</button></div>
- <section class="card"><div class="clubhead"><div class="crest">${p.overall}</div><div><h2>${esc(p.name)}</h2><div class="muted">${p.age} yaş · ${esc(p.nation)} · ${esc(p.position)}</div><span class="pill">${esc(p.style)}</span></div></div><div class="grid" style="margin-top:16px"><div><div class="big green">${p.overall}</div><div class="muted">Overall</div></div><div><div class="big gold">€${(c.salary).toLocaleString("tr-TR")}</div><div class="muted">Yıllık maaş</div></div></div></section>
- <section class="card"><div class="clubhead"><div class="crest">${esc(c.name.split(" ").map(x=>x[0]).slice(0,3).join(""))}</div><div><h2>${esc(c.name)}</h2><div class="muted">${esc(c.country)} · ${esc(c.league)}</div><span class="pill">${esc(c.role)}</span></div></div><div class="statline"><span class="muted">Sözleşme süresi</span><b>${c.duration} yıl</b></div><div class="statline"><span class="muted">Kulüp itibarı</span><b>${c.reputation}/100</b></div></section>
- <div class="tabs"><button class="active" onclick="showTab('overview',this)">Genel</button><button onclick="showTab('attributes',this)">Özellikler</button><button onclick="showTab('career',this)">Kariyer</button></div>
- <section id="overview" class="card"><h2>Oyuncu durumu</h2><div class="statline"><span class="muted">Maç</span><b>${p.apps}</b></div><div class="statline"><span class="muted">Gol</span><b>${p.goals}</b></div><div class="statline"><span class="muted">Asist</span><b>${p.assists}</b></div><div class="statline"><span class="muted">Gizli potansiyel</span><b>Gizli</b></div><button class="btn" onclick="playMatch()">Sonraki maçı simüle et</button><p class="note">Maçlar hızlı simüle edilir; 90 dakika oynanmaz. Bu ilk prototipte tek oyuncu ve basit maç sonucu simülasyonu bulunur.</p></section>
- <section id="attributes" class="card hidden"><h2>Oyuncu özellikleri</h2>${Object.entries(p.attributes).map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}/20</b></div>`).join("")}</section>
- <section id="career" class="card hidden"><h2>Kariyer geçmişi</h2>${state.history.map(h=>`<div class="statline"><span>${esc(h.event)}</span><b>${esc(h.club)}</b></div>`).join("")||'<p class="muted">Henüz kariyer olayı yok.</p>'}<h3 style="margin-top:18px">Başarımlar</h3><div class="statline"><span>İlk sözleşme</span><b class="green">Açıldı</b></div><div class="statline"><span>İlk gol</span><b>${p.goals>0?"Açıldı":"Kilitli"}</b></div><div class="statline"><span>100 gol</span><b>${p.goals>=100?"Açıldı":"Kilitli"}</b></div></section>`;
+function teamPool(){return leagues.find(l=>l.league===state.club.league)?.clubs||[]}
+function nextOpponent(){
+ const pool=teamPool().filter(x=>x[0]!==state.club.name);
+ if(!pool.length)return {name:"Hazırlık Rakibi",reputation:55,strength:60,budget:20};
+ const idx=(state.matchday*3+Math.floor(state.player.overall/10))%pool.length;
+ const x=pool[idx];return {name:x[0],reputation:x[1],strength:x[2],budget:x[3]};
 }
+function clubCrest(name){return initials(name).slice(0,3)}
+function dashboard(){
+ const p=state.player,c=state.club,opp=nextOpponent(),played=state.results||[];
+ const recent=played.slice(-5).reverse();
+ const wins=played.filter(x=>x.gf>x.ga).length,draws=played.filter(x=>x.gf===x.ga).length,losses=played.length-wins-draws;
+ const page=state.activePage||"home";
+ let body="";
+ if(page==="home") body=`
+  <div class="section-head"><div><div class="eyebrow">SEZON ${p.season} · ${esc(c.league.toUpperCase())}</div><h1 style="margin:5px 0 0">Kariyer merkezi</h1></div><span class="tag">${p.overall} OVR</span></div>
+  <section class="home-hero"><div class="eyebrow">SIRADAKİ MAÇ · ${state.matchday+1}. HAFTA</div><div class="next-match"><div class="next-team"><div class="crest">${clubCrest(c.name)}</div><b>${esc(c.name)}</b></div><div class="vs">VS</div><div class="next-team"><div class="crest">${clubCrest(opp.name)}</div><b>${esc(opp.name)}</b></div></div><div class="hero-meta">${state.matchday%2===0?"İç saha":"Deplasman"} · ${esc(c.league)}</div><button class="btn" onclick="playMatch()">Maçı simüle et <span aria-hidden="true">→</span></button></section>
+  <div class="quick-grid"><button class="quick-link" onclick="goPage('matches')"><span>📅</span>Maçlar</button><button class="quick-link" onclick="goPage('league')"><span>🏆</span>Lig</button><button class="quick-link" onclick="goPage('career')"><span>📊</span>İstatistik</button><button class="quick-link" onclick="goPage('profile')"><span>👤</span>Oyuncum</button></div>
+  <section class="card"><div class="section-head"><h2>Sezon performansı</h2><span class="pill">${played.length} maç</span></div><div class="mini-kpis"><div class="mini-kpi"><b>${p.goals}</b><span>Gol</span></div><div class="mini-kpi"><b>${p.assists}</b><span>Asist</span></div><div class="mini-kpi"><b>${p.minutes.toLocaleString("tr-TR")}'</b><span> dakika</span></div></div><div class="statline"><span class="muted">İlk 11 / Yedek</span><b>${p.starts} / ${p.subApps}</b></div><div class="statline"><span class="muted">Takım formu</span><div class="form-dots">${recent.length?recent.map(r=>`<span class="form-dot ${r.gf>r.ga?'win':r.gf===r.ga?'draw':'loss'}">${r.gf>r.ga?'G':r.gf===r.ga?'B':'M'}</span>`).join(''):'<span class="muted">Henüz maç oynanmadı</span>'}</div></div></section>
+  <section class="card"><div class="section-head"><h2>Son maçlar</h2><button class="text-link" onclick="goPage('matches')">Tümünü gör →</button></div>${recent.length?recent.map(r=>`<div class="fixture-row"><div class="fixture-opponent"><div class="crest">${clubCrest(r.opponent)}</div><div><b>${esc(r.opponent)}</b><div class="muted" style="font-size:10px">${r.home?'İç saha':'Deplasman'} · ${r.minutes?`${r.minutes}' oynadın`:'Süre alamadın'}</div></div></div><b>${r.gf} - ${r.ga}</b></div>`).join(''):'<p class="muted">Henüz maç geçmişin yok. İlk maçına çıkmaya hazırsın.</p>'}</section>
+  <section class="card"><div class="section-head"><h2>Kulüp bilgileri</h2><span class="pill">${esc(c.role)}</span></div><div class="clubhead"><div class="crest">${clubCrest(c.name)}</div><div><h2>${esc(c.name)}</h2><div class="muted">${esc(c.country)} · ${esc(c.league)}</div></div></div><div class="statline"><span class="muted">Yıllık maaş</span><b class="green">€${c.salary.toLocaleString('tr-TR')}</b></div><div class="statline"><span class="muted">Sözleşme</span><b>${c.duration} yıl</b></div></section>
+  <section class="card"><div class="section-head"><h2>Futbol gündemi</h2><span class="pill">Kulüp haberleri</span></div><div class="news-item"><div class="news-icon">📰</div><div><b>${esc(c.name)} yeni haftaya hazırlanıyor</b><small>Teknik ekip maç planını belirledi.</small></div></div><div class="news-item"><div class="news-icon">🎯</div><div><b>${esc(p.name)} sezon hedefinde</b><small>Performansın arttıkça ilk 11 şansın yükselecek.</small></div></div></section>`;
+ else if(page==="matches") body=`<h1>Maç takvimi</h1><p class="sub">${esc(c.league)} · ${state.matchday} maç oynandı</p><section class="card"><div class="section-head"><h2>Sıradaki karşılaşma</h2><span class="pill">${state.matchday+1}. hafta</span></div><div class="next-match"><div class="next-team"><div class="crest">${clubCrest(c.name)}</div><b>${esc(c.name)}</b></div><div class="vs">VS</div><div class="next-team"><div class="crest">${clubCrest(opp.name)}</div><b>${esc(opp.name)}</b></div></div><button class="btn" onclick="playMatch()">Maçı simüle et</button></section><section class="card"><h2>Oynanan maçlar</h2>${played.length?played.slice().reverse().map(r=>`<div class="fixture-row"><div class="fixture-opponent"><div class="crest">${clubCrest(r.opponent)}</div><div><b>${esc(r.opponent)}</b><div class="muted" style="font-size:10px">${r.home?'İç saha':'Deplasman'} · ${r.result}</div></div></div><b>${r.gf} - ${r.ga}</b></div>`).join(''):'<p class="muted">Henüz oynanmış maç bulunmuyor.</p>'}</section>`;
+ else if(page==="league") {const pool=teamPool().slice().sort((a,b)=>b[2]-a[2]);body=`<h1>${esc(c.league)}</h1><p class="sub">${esc(c.country)} · Lig kulüpleri</p><section class="card"><div class="section-head"><h2>Kulüp güç sıralaması</h2><span class="pill">Ön izleme</span></div><p class="note">Bu prototipte tam lig simülasyonu henüz aktif değil. Sıralama kulüplerin başlangıç güç puanına göredir; gerçek puan tablosu değildir.</p><div class="table-row head"><span>#</span><span>Kulüp</span><span>GÜÇ</span><span>İTİBAR</span><span></span></div>${pool.map((x,i)=>`<div class="table-row ${x[0]===c.name?'me':''}"><span>${i+1}</span><span class="club-cell">${esc(x[0])}${x[0]===c.name?' · SEN':''}</span><b>${x[2]}</b><span>${x[1]}</span><span>—</span></div>`).join('')}</section>`;}
+ else if(page==="career") body=`<h1>İstatistikler</h1><p class="sub">Kariyerinin sayısal özeti</p><section class="card"><div class="mini-kpis"><div class="mini-kpi"><b>${p.apps}</b><span>Maç</span></div><div class="mini-kpi"><b>${p.starts}</b><span>İlk 11</span></div><div class="mini-kpi"><b>${p.minutes.toLocaleString('tr-TR')}</b><span>Dakika</span></div><div class="mini-kpi"><b>${p.goals}</b><span>Gol</span></div><div class="mini-kpi"><b>${p.assists}</b><span>Asist</span></div><div class="mini-kpi"><b>${p.apps?(p.minutes/p.apps).toFixed(0):0}</b><span>Maç başı dk.</span></div></div><div class="statline"><span class="muted">Galibiyet / Beraberlik / Mağlubiyet</span><b>${wins} / ${draws} / ${losses}</b></div><div class="statline"><span class="muted">Sarı / Kırmızı kart</span><b>${p.yellows} / ${p.reds}</b></div></section><section class="card"><h2>Kariyer geçmişi</h2>${state.history.slice().reverse().map(h=>`<div class="statline"><span>${esc(h.event)}</span><b>${esc(h.club)}</b></div>`).join('')||'<p class="muted">Henüz kariyer olayı yok.</p>'}</section>`;
+ else body=`<h1>Oyuncum</h1><section class="card"><div class="clubhead"><div class="crest">${p.overall}</div><div><h2>${esc(p.name)}</h2><div class="muted">${p.age} yaş · ${esc(p.nation)} · ${esc(p.position)}</div><span class="pill">${esc(p.style)}</span></div></div><div class="big green" style="margin-top:14px">${p.overall}<span class="muted" style="font-size:13px"> / 100</span></div><h2 style="margin-top:18px">Oyuncu özellikleri</h2>${Object.entries(p.attributes).map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}/20</b></div>`).join('')}</section><button class="btn ghost" onclick="resetGame()">Yeni kariyer başlat</button>`;
+ const nav=[['home','⌂','Ana sayfa'],['matches','▣','Maçlar'],['league','♜','Lig'],['career','▥','İstatistik']];
+ $("#app").innerHTML=`<div class="section-head"><div class="brand">FOOTBALL <span>LIFE</span></div><span class="tag">${esc(c.name)}</span></div>${body}<nav class="bottom-nav">${nav.map(([id,icon,label])=>`<button class="${page===id?'active':''}" onclick="goPage('${id}')"><span>${icon}</span>${label}</button>`).join('')}</nav>`;
+}
+function goPage(page){state.activePage=page;save();dashboard()}
+
 function showTab(id,btn){["overview","attributes","career"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}
+function initials(name){return name.split(/\s+/).map(x=>x[0]).slice(0,3).join("").toUpperCase()}
 function playMatch(){
+ const p=state.player,c=state.club,opponent=nextOpponent();
+ const roleChance={"Önemli oyuncu":.82,"İlk 11 adayı":.66,"Rotasyon":.53,"Genç yetenek":.36,"Yedek":.22};
+ const starts=Math.random()<(roleChance[c.role]??.55),appeared=starts||Math.random()<.72;
+ const minutes=starts?(68+Math.floor(Math.random()*23)):(appeared?12+Math.floor(Math.random()*25):0);
+ const home=state.matchday%2===0;
+ const teamStrength=c.strength+(Math.random()*6-3),oppStrength=opponent.strength+(Math.random()*6-3),diff=teamStrength+(home?3:-3)-oppStrength;
+ // Low-scoring football distribution, adjusted by relative team strength.
+ const expectedFor=Math.max(.45,Math.min(2.5,1.25+diff/42));
+ const expectedAgainst=Math.max(.35,Math.min(2.4,1.15-diff/45));
+ const poisson=lambda=>{let L=Math.exp(-lambda),k=0,prod=1;do{k++;prod*=Math.random()}while(prod>L&&k<8);return k-1};
+ let gf=poisson(expectedFor),ga=poisson(expectedAgainst);
+ // Keep a natural but varied score range.
+ gf=Math.min(gf,5);ga=Math.min(ga,5);
+ let matchGoals=0,matchAssists=0;
+ if(appeared){
+  const pos=p.position;
+  const goalRate=pos==="Santrafor"?.30:["Sağ kanat","Sol kanat","On numara"].includes(pos)?.20:["Merkez orta saha","Ön libero"].includes(pos)?.09:["Stoper","Sağ bek","Sol bek"].includes(pos)?.035:.002;
+  const assistRate=pos==="Santrafor"?.10:["Sağ kanat","Sol kanat","On numara","Merkez orta saha"].includes(pos)?.19:["Sağ bek","Sol bek"].includes(pos)?.12:["Stoper","Ön libero"].includes(pos)?.055:.002;
+  const playFactor=minutes/90;
+  for(let g=0;g<gf;g++){const r=Math.random();if(r<goalRate*playFactor)matchGoals++;else if(r<(goalRate+assistRate)*playFactor)matchAssists++;}
+  p.apps++;if(starts)p.starts++;else p.subApps++;p.minutes+=minutes;p.goals+=matchGoals;p.assists+=matchAssists;
+ }
+ const result=gf>ga?"Galibiyet":gf===ga?"Beraberlik":"Mağlubiyet";
+ const baseRating=appeared?(6.0+Math.random()*1.45+(result==="Galibiyet"?.25:0)+matchGoals*.65+matchAssists*.35):0;
+ const rating=appeared?Math.min(10,baseRating):0;
+ const yellow=appeared&&Math.random()<.11?1:0,red=appeared&&Math.random()<.008?1:0;
+ if(yellow)p.yellows+=yellow;if(red)p.reds+=red;
+ if(matchGoals>0&&!state.achievements.includes("İlk gol"))state.achievements.push("İlk gol");
+ const match={opponent:opponent.name,home,gf,ga,result,starts,appeared,minutes,goals:matchGoals,assists:matchAssists,rating,yellow,red,matchday:state.matchday+1};
+ state.matchday++;state.results??=[];state.results.push(match);if(state.results.length>38)state.results.shift();
+ state.history.push({event:`${result} ${gf}-${ga}`,club:opponent.name,season:p.season,minutes,goals:matchGoals,assists:matchAssists,rating:appeared?rating.toFixed(1):"—"});
+ if(state.history.length>60)state.history.shift();save();dashboard();showMatchReport(match);
+}
+function showMatchReport(m){
  const p=state.player,c=state.club;
- let teamStrength=c.strength+(Math.random()*8-4),opp=55+Math.random()*28;
- let home=Math.random()<.5;let advantage=home?3:-2;
- let chance=Math.max(.12,Math.min(.82,.5+(teamStrength+advantage-opp)/75));
- let win=Math.random()<chance,draw=!win&&Math.random()<.27;
- let gf=win?1+Math.floor(Math.random()*3):draw?Math.floor(Math.random()*2):Math.floor(Math.random()*2);
- let ga=win?Math.floor(Math.random()*2):draw?gf:1+Math.floor(Math.random()*2);
- let rating=6.0+Math.random()*2.8+(win?.2:0);
- p.apps++;if(Math.random()<.28){p.goals++;if(p.goals===1)state.achievements.push("İlk gol")}
- if(Math.random()<.22)p.assists++;
- let result=gf>ga?"Galibiyet":gf===ga?"Beraberlik":"Mağlubiyet";
- state.history.push({event:`${result} ${gf}-${ga}`,club:c.name,season:p.season});
- if(state.history.length>30)state.history.shift();
- save();
- alert(`${c.name} ${gf} - ${ga} Rakip\n${result}\nMaç puanın: ${rating.toFixed(1)}\nGol: ${p.goals} · Asist: ${p.assists}`);
- render();
+ const status=m.result==="Galibiyet"?"win":m.result==="Beraberlik"?"draw":"loss";
+ const side=m.home?"İÇ SAHA":"DEPLASMAN";
+ const roleText=!m.appeared?"Süre alamadı":m.starts?"İlk 11 başladı":"Yedekten oyuna girdi";
+ const minuteText=!m.appeared?"Kadrodaki oyuncu · Oynamadı":m.starts?`${m.minutes} dakika oynadı`:`${90-m.minutes}. dakikada oyuna girdi · ${m.minutes} dakika oynadı`;
+ const contributions=[];
+ if(m.goals)contributions.push(`⚽ ${m.goals} gol`);
+ if(m.assists)contributions.push(`🎯 ${m.assists} asist`);
+ if(m.yellow)contributions.push("🟨 Sarı kart");
+ if(m.red)contributions.push("🟥 Kırmızı kart");
+ if(!contributions.length)contributions.push(m.appeared?"Gol katkısı yok":"Maçta süre almadı");
+ const overlay=document.createElement("div");overlay.className="match-overlay";overlay.id="matchOverlay";
+ overlay.innerHTML=`<section class="match-modal" role="dialog" aria-modal="true" aria-label="Maç raporu">
+  <div class="match-kicker"><span>FOOTBALL LIFE · MAÇ RAPORU</span><span>${side}</span></div>
+  <div style="display:flex;justify-content:center;margin-top:13px"><span class="match-status ${status}">${m.result.toUpperCase()}</span></div>
+  <div class="scoreboard">
+   <div class="score-team"><div class="score-crest">${m.home?initials(c.name):initials(m.opponent)}</div><b>${m.home?esc(c.name):esc(m.opponent)}</b></div>
+   <div class="score-mid">${m.home?m.gf:m.ga} : ${m.home?m.ga:m.gf}<small>MAÇ SONU</small></div>
+   <div class="score-team"><div class="score-crest">${m.home?initials(m.opponent):initials(c.name)}</div><b>${m.home?esc(m.opponent):esc(c.name)}</b></div>
+  </div>
+  <div class="match-player"><div><strong>${esc(p.name)}</strong><div class="muted" style="font-size:11px;margin-top:4px">${esc(p.position)} · ${roleText}</div><div class="muted" style="font-size:11px">${minuteText}</div></div><div class="match-rating">${m.appeared?m.rating.toFixed(1):"—"}<small>MAÇ PUANI</small></div></div>
+  <div class="match-section-title">MAÇ İSTATİSTİKLERİN</div>
+  <div class="match-grid">
+   <div class="match-stat"><span>Oynanan dakika</span><b>${m.minutes}'</b></div>
+   <div class="match-stat"><span>Maç içi gol</span><b>${m.goals}</b></div>
+   <div class="match-stat"><span>Maç içi asist</span><b>${m.assists}</b></div>
+   <div class="match-stat"><span>Kartlar</span><b>${m.yellow?"🟨 "+m.yellow:"0"}${m.red?" · 🟥 "+m.red:""}</b></div>
+  </div>
+  <div class="match-section-title">MAÇ ÖZETİ</div><div class="match-events">${contributions.map(x=>`<span class="match-event">${x}</span>`).join("")}<span class="match-event">${m.starts?"İlk 11":m.appeared?"Yedekten giriş":"Süre alamadı"}</span></div>
+  <div class="match-section-title">KARİYER TOPLAMI</div>
+  <div class="match-grid"><div class="match-stat"><span>Maç</span><b>${p.apps}</b></div><div class="match-stat"><span>İlk 11</span><b>${p.starts}</b></div><div class="match-stat"><span>Toplam dakika</span><b>${p.minutes.toLocaleString("tr-TR")}'</b></div><div class="match-stat"><span>Gol / Asist</span><b>${p.goals} / ${p.assists}</b></div></div>
+  <button class="btn" onclick="document.getElementById('matchOverlay').remove()">Devam et</button>
+ </section>`;
+ overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove()});document.body.appendChild(overlay);
 }
 function resetGame(){if(confirm("Mevcut kariyer silinsin ve yeni oyuncu oluşturulsun mu?")){localStorage.removeItem("fl_proto_save");state=null;render()}}
 render();
