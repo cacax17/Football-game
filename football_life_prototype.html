@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a18">
+<title>Football Life — Prototype</title>
+<style>
+:root{--bg:#101715;--panel:#19231f;--panel2:#202d27;--line:#34443b;--text:#f0f3ef;--muted:#a8b5ac;--green:#72c49a;--gold:#d7b66c;--red:#dc8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#263b30 0,#101715 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100dvh;padding:18px 15px 34px}
+header{display:flex;justify-content:space-between;align-items:center;padding:7px 2px 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{font-size:18px;font-weight:850;letter-spacing:.12em}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--green);border:1px solid #42634f;border-radius:20px;padding:5px 9px}
+h1{font-size:27px;line-height:1.15;margin:5px 0 8px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}.card{background:linear-gradient(145deg,#1c2822,#17201c);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 10px 28px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}
+input,select{width:100%;background:#101815;color:var(--text);border:1px solid #405047;border-radius:10px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--green)}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:750;background:var(--green);color:#102017;width:100%;margin-top:9px}.btn.secondary{background:#29372f;color:var(--text);border:1px solid #43564a}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;border-radius:30px;background:#29372f;color:#c9d9ce;padding:4px 9px;font-size:11px;margin:2px}
+.statline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #2e3b34}.statline:last-child{border:0}
+.muted{color:var(--muted)}.big{font-size:34px;font-weight:850;letter-spacing:-1px}.green{color:var(--green)}.gold{color:var(--gold)}
+.clubhead{display:flex;align-items:center;gap:12px}.crest{width:48px;height:48px;border-radius:14px;background:#293a30;border:1px solid #536b5b;display:grid;place-items:center;font-weight:850;color:var(--green);font-size:17px;flex-shrink:0}
+.offer{border-color:#465a4b}.offer-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.role{color:var(--gold);font-weight:750}.recommend{font-size:11px;color:var(--green)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tabs button{white-space:nowrap;background:#1a2620;border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:30px}
+.tabs button.active{background:#35513f;color:#fff;border-color:#5b8b69}
+.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:10px}.bar{height:7px;background:#34433a;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.badge{border:1px solid #53664f;border-radius:7px;padding:3px 7px;font-size:11px;color:var(--green)}
+footer{padding:20px 4px;color:#809087;font-size:11px;text-align:center}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.app{padding:13px 12px 28px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">FOOTBALL <span>LIFE</span></div><div class="tag">MOBİL PROTOTİP v0.1</div></header>
+<main id="app"></main>
+<footer>Football Life · İlk oynanabilir prototip · Kayıt bu cihazın tarayıcısında tutulur.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const leagues=[
+ {country:"İngiltere",league:"Premier League",clubs:[["Arsenal",91,90,420],["Liverpool",92,91,430],["Chelsea",87,86,340],["Aston Villa",82,82,210],["Brighton",78,80,160]]},
+ {country:"İngiltere",league:"Championship",clubs:[["Leeds United",76,77,85],["Burnley",75,76,80]]},
+ {country:"İspanya",league:"La Liga",clubs:[["Real Madrid",98,98,500],["Barcelona",96,96,460],["Atlético Madrid",91,91,300],["Real Sociedad",82,83,150]]},
+ {country:"İspanya",league:"Segunda División",clubs:[["Espanyol",75,76,65],["Real Valladolid",72,73,55]]},
+ {country:"Almanya",league:"Bundesliga",clubs:[["Bayern Münih",98,98,500],["Borussia Dortmund",91,92,280],["RB Leipzig",87,88,230],["Eintracht Frankfurt",82,83,150]]},
+ {country:"Almanya",league:"2. Bundesliga",clubs:[["Hamburg",76,77,65],["Schalke 04",74,75,60]]},
+ {country:"İtalya",league:"Serie A",clubs:[["Inter",94,94,350],["Juventus",92,92,330],["AC Milan",91,91,310],["Atalanta",86,87,210]]},
+ {country:"İtalya",league:"Serie B",clubs:[["Sampdoria",72,73,55],["Palermo",74,75,60]]},
+ {country:"Fransa",league:"Ligue 1",clubs:[["Paris Saint-Germain",98,98,500],["Monaco",86,87,190],["Lille",83,84,150],["Lyon",84,84,160]]},
+ {country:"Fransa",league:"Ligue 2",clubs:[["Saint-Étienne",75,76,65],["Bordeaux",70,72,45]]},
+ {country:"Türkiye",league:"Süper Lig",clubs:[["Galatasaray",84,85,140],["Fenerbahçe",84,85,140],["Beşiktaş",80,81,105],["Trabzonspor",76,77,75],["Başakşehir",73,75,65]]},
+ {country:"Türkiye",league:"1. Lig",clubs:[["Kocaelispor",68,70,35],["Sakaryaspor",65,67,28]]},
+ {country:"Hollanda",league:"Eredivisie",clubs:[["PSV",86,88,190],["Ajax",85,88,180],["Feyenoord",84,86,170],["AZ",79,82,110]]},
+ {country:"Hollanda",league:"Eerste Divisie",clubs:[["Willem II",69,71,35],["ADO Den Haag",68,70,32]]}
+];
+const positions=["Kaleci","Stoper","Sağ bek","Sol bek","Ön libero","Merkez orta saha","On numara","Sağ kanat","Sol kanat","Santrafor"];
+const styles={
+ "Kaleci":["Çizgi kalecisi","Libero kaleci"],
+ "Stoper":["Savunmacı stoper","Pasör stoper","Öne çıkan stoper"],
+ "Sağ bek":["Savunmacı bek","Hücumcu bek","İç koridor bek"],
+ "Sol bek":["Savunmacı bek","Hücumcu bek","İç koridor bek"],
+ "Ön libero":["Top kazanan","Oyun kurucu","Çapa"],
+ "Merkez orta saha":["İki yönlü","Oyun kurucu","Box-to-box"],
+ "On numara":["Klasik oyun kurucu","Gölge forvet","Serbest 10 numara"],
+ "Sağ kanat":["Çizgi kanadı","İçe kat eden kanat","Oyun kurucu kanat","Kontra atak kanadı"],
+ "Sol kanat":["Çizgi kanadı","İçe kat eden kanat","Oyun kurucu kanat","Kontra atak kanadı"],
+ "Santrafor":["Fırsatçı golcü","Komple forvet","Pivot santrafor","Pres forvet"]
+};
+const attrNames=["Bitiricilik","Şut","Pas","İlk kontrol","Dribbling","Markaj","Top kapma","Kafa vuruşu","Vizyon","Kararlar","Topsuz alan","Pozisyon alma","Hız","Hızlanma","Dayanıklılık","Güç","Çeviklik","Sıçrama"];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem("fl_proto_save"))}catch(e){return null}}
+function save(){localStorage.setItem("fl_proto_save",JSON.stringify(state))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){if(!state) return createScreen(); if(!state.club) return offersScreen(); return dashboard()}
+function createScreen(){ $("#app").innerHTML=`
+ <h1>Kariyerini başlat.</h1><p class="sub">18 yaşında profesyonel futbol hayatına adım at. İlk kulübünü sen seçme; kulüpler seni keşfetsin.</p>
+ <section class="card"><h2>Oyuncu oluştur</h2>
+ <div class="field"><label>Oyuncu adı</label><input id="pname" placeholder="Adını ve soyadını yaz" maxlength="36"></div>
+ <div class="grid">
+  <div class="field"><label>Milliyet</label><select id="nation"><option>Türkiye</option><option>İngiltere</option><option>İspanya</option><option>Almanya</option><option>İtalya</option><option>Fransa</option><option>Hollanda</option><option>Portekiz</option><option>Brezilya</option><option>Arjantin</option><option>Diğer</option></select></div>
+  <div class="field"><label>Mevki</label><select id="position">${positions.map(x=>`<option>${x}</option>`).join("")}</select></div>
+ </div>
+ <div class="field"><label>Oyun tarzı</label><select id="style"></select></div>
+ <div class="note">Başlangıç yaşı 18 · Başlangıç overall 60 · Boy/kilo mekaniği yok · Gizli potansiyel gösterilmez.</div>
+ <button class="btn" onclick="createPlayer()">Oyuncuyu oluştur ve teklifleri gör</button>
+ </section>
+ <section class="card"><h3>İlk prototip kapsamı</h3><div class="statline"><span class="muted">Dahil edilen ligler</span><b>7 ülke · 14 lig</b></div><div class="statline"><span class="muted">İlk transfer teklifi</span><b>En fazla 5 kulüp</b></div><div class="statline"><span class="muted">Maaş ölçüsü</span><b>Yıllık</b></div></section>`;
+ updateStyles();
+}
+function updateStyles(){let p=$("#position"),s=$("#style");if(!p||!s)return;let vals=styles[p.value]||[];s.innerHTML=vals.map(v=>`<option>${v}</option>`).join("")}
+document.addEventListener("change",e=>{if(e.target.id==="position")updateStyles()});
+function createPlayer(){
+ const name=$("#pname").value.trim(),nation=$("#nation").value,pos=$("#position").value,style=$("#style").value;
+ if(!name){alert("Lütfen oyuncu adını gir.");return}
+ const attrs={};attrNames.forEach(n=>attrs[n]=Math.max(4,Math.min(17,9+Math.floor(Math.random()*5))));
+ const boost={
+ "İçe kat eden kanat":["Dribbling","Bitiricilik","Hızlanma"],"Çizgi kanadı":["Hız","Orta açma","Dribbling"],
+ "Oyun kurucu kanat":["Pas","Vizyon","İlk kontrol"],"Kontra atak kanadı":["Hız","Hızlanma","Topsuz alan"],
+ "Fırsatçı golcü":["Bitiricilik","Topsuz alan","Hızlanma"],"Pivot santrafor":["Güç","Kafa vuruşu","İlk kontrol"],
+ "Komple forvet":["Bitiricilik","Pas","Güç"],"Pres forvet":["Dayanıklılık","Hız","Kararlar"],
+ "Pasör stoper":["Pas","Vizyon","Kararlar"],"Savunmacı stoper":["Markaj","Pozisyon alma","Kafa vuruşu"],
+ "Top kazanan":["Top kapma","Dayanıklılık","Kararlar"],"Oyun kurucu":["Pas","Vizyon","İlk kontrol"],
+ "İki yönlü":["Dayanıklılık","Pas","Top kapma"],"Box-to-box":["Dayanıklılık","Hız","Kararlar"],
+ "Çizgi kalecisi":["Pozisyon alma","Çeviklik"],"Libero kaleci":["Pas","Hız","Kararlar"]
+ }[style]||[];
+ boost.forEach(n=>attrs[n]=Math.min(18,attrs[n]+3));
+ state={player:{name,nation,position:pos,style,age:18,overall:60,potential:120+Math.floor(Math.random()*71),attributes:attrs,goals:0,assists:0,apps:0,season:1},offers:generateOffers(nation,pos,60),club:null,history:[],achievements:[],cash:0};
+ save();render();
+}
+function generateOffers(nation,pos,ovr){
+ let all=leagues.flatMap(l=>l.clubs.map(c=>({name:c[0],reputation:c[1],strength:c[2],budget:c[3],country:l.country,league:l.league})));
+ let eligible=all.filter(c=>c.reputation>=48&&c.reputation<=83&&c.strength>=54&&c.strength<=83);
+ // nationality/registration compatibility and positional openings are represented by seeded squad vacancies
+ eligible=eligible.map(c=>({...c,vacancy:Math.random()<.72,foreignSlots:c.country===nation?2:Math.floor(Math.random()*3)})).filter(c=>c.vacancy&&(c.country===nation||c.foreignSlots>0));
+ let scored=eligible.map(c=>({...c,score:Math.random()*30+(c.reputation-60)*.8+(c.strength-60)*.6})).sort((a,b)=>b.score-a.score).slice(0,5);
+ return scored.map((c,i)=>{
+  let role=c.strength>=72?"Rotasyon":c.strength>=63?"İlk 11 adayı":"Önemli oyuncu";
+  if(c.strength>=72&&c.reputation>78)role="Genç yetenek";
+  const salary=Math.round((22000+c.strength*1250+Math.random()*18000)/1000)*1000;
+  return {...c,role,salary,duration:2+Math.floor(Math.random()*2),bonus:Math.round(salary*.12),id:i};
+ });
+}
+function offersScreen(){
+ const p=state.player;
+ $("#app").innerHTML=`<h1>İlk teklifler geldi.</h1><p class="sub">${esc(p.name)} için kulüpler kadro ihtiyaçlarını değerlendirdi. En fazla beş teklif oluşturuldu.</p>
+ <section class="card"><div class="clubhead"><div class="crest">${p.overall}</div><div><h2>${esc(p.name)}</h2><div class="muted">${p.age} yaş · ${esc(p.nation)} · ${esc(p.position)}</div><span class="pill">${esc(p.style)}</span></div></div><div class="statline"><span class="muted">Genel overall</span><b class="green">${p.overall}/100</b></div></section>
+ ${state.offers.length?state.offers.map((o,i)=>`<section class="card offer"><div class="offer-top"><div class="clubhead"><div class="crest">${esc(o.name.split(" ").map(x=>x[0]).slice(0,3).join(""))}</div><div><h2>${esc(o.name)}</h2><div class="muted">${esc(o.country)} · ${esc(o.league)}</div></div></div><span class="badge">Teklif ${i+1}</span></div>
+ <div class="statline"><span class="muted">Kulüp itibarı</span><b>${o.reputation}/100</b></div><div class="statline"><span class="muted">Önerilen rol</span><b class="role">${o.role}</b></div><div class="statline"><span class="muted">Sözleşme</span><b>${o.duration} yıl</b></div><div class="statline"><span class="muted">Yıllık maaş</span><b class="green">€${o.salary.toLocaleString("tr-TR")}</b></div><div class="statline"><span class="muted">Yıllık performans bonusu</span><b>€${o.bonus.toLocaleString("tr-TR")}</b></div><div class="note">Bu rol, kulübün mevcut kadro ihtiyacına göre oluşturulmuş bir tahmindir; forma garantisi değildir.</div><button class="btn" onclick="sign(${i})">Bu kulüple sözleşme imzala</button></section>`).join(""):`<section class="card"><h2>Şimdilik teklif yok</h2><p class="muted">Kulüplerin kadro ve kontenjan ihtiyaçlarına göre uygun teklif çıkmadı. Prototipte yeni teklif araması yapabilirsin.</p><button class="btn" onclick="rerollOffers()">Tekrar teklif ara</button></section>`}
+ <button class="btn secondary" onclick="rerollOffers()">Yeni teklif dönemi oluştur</button><button class="btn ghost" onclick="resetGame()">Karakteri yeniden oluştur</button>
+ <p class="note">Not: Kulüp itibarı, bütçeler ve kadro boşlukları bu prototipte test amaçlı başlangıç değerleridir; gerçek kadro/veri entegrasyonu sonraki aşamadır.</p>`;
+}
+function rerollOffers(){state.offers=generateOffers(state.player.nation,state.player.position,state.player.overall);save();render()}
+function sign(i){let o=state.offers[i];if(!o)return;state.club=o;state.cash=0;state.history.push({event:"İlk profesyonel sözleşme",club:o.name,season:1});save();render()}
+function dashboard(){
+ const p=state.player,c=state.club;
+ $("#app").innerHTML=`<div class="offer-top"><div><div class="tag">SEZON ${p.season}</div><h1 style="margin-top:12px">Kariyer merkezi</h1><p class="sub">Profesyonel kariyerin başladı.</p></div><button class="btn ghost" style="width:auto;margin:0" onclick="resetGame()">Yeni kariyer</button></div>
+ <section class="card"><div class="clubhead"><div class="crest">${p.overall}</div><div><h2>${esc(p.name)}</h2><div class="muted">${p.age} yaş · ${esc(p.nation)} · ${esc(p.position)}</div><span class="pill">${esc(p.style)}</span></div></div><div class="grid" style="margin-top:16px"><div><div class="big green">${p.overall}</div><div class="muted">Overall</div></div><div><div class="big gold">€${(c.salary).toLocaleString("tr-TR")}</div><div class="muted">Yıllık maaş</div></div></div></section>
+ <section class="card"><div class="clubhead"><div class="crest">${esc(c.name.split(" ").map(x=>x[0]).slice(0,3).join(""))}</div><div><h2>${esc(c.name)}</h2><div class="muted">${esc(c.country)} · ${esc(c.league)}</div><span class="pill">${esc(c.role)}</span></div></div><div class="statline"><span class="muted">Sözleşme süresi</span><b>${c.duration} yıl</b></div><div class="statline"><span class="muted">Kulüp itibarı</span><b>${c.reputation}/100</b></div></section>
+ <div class="tabs"><button class="active" onclick="showTab('overview',this)">Genel</button><button onclick="showTab('attributes',this)">Özellikler</button><button onclick="showTab('career',this)">Kariyer</button></div>
+ <section id="overview" class="card"><h2>Oyuncu durumu</h2><div class="statline"><span class="muted">Maç</span><b>${p.apps}</b></div><div class="statline"><span class="muted">Gol</span><b>${p.goals}</b></div><div class="statline"><span class="muted">Asist</span><b>${p.assists}</b></div><div class="statline"><span class="muted">Gizli potansiyel</span><b>Gizli</b></div><button class="btn" onclick="playMatch()">Sonraki maçı simüle et</button><p class="note">Maçlar hızlı simüle edilir; 90 dakika oynanmaz. Bu ilk prototipte tek oyuncu ve basit maç sonucu simülasyonu bulunur.</p></section>
+ <section id="attributes" class="card hidden"><h2>Oyuncu özellikleri</h2>${Object.entries(p.attributes).map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}/20</b></div>`).join("")}</section>
+ <section id="career" class="card hidden"><h2>Kariyer geçmişi</h2>${state.history.map(h=>`<div class="statline"><span>${esc(h.event)}</span><b>${esc(h.club)}</b></div>`).join("")||'<p class="muted">Henüz kariyer olayı yok.</p>'}<h3 style="margin-top:18px">Başarımlar</h3><div class="statline"><span>İlk sözleşme</span><b class="green">Açıldı</b></div><div class="statline"><span>İlk gol</span><b>${p.goals>0?"Açıldı":"Kilitli"}</b></div><div class="statline"><span>100 gol</span><b>${p.goals>=100?"Açıldı":"Kilitli"}</b></div></section>`;
+}
+function showTab(id,btn){["overview","attributes","career"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}
+function playMatch(){
+ const p=state.player,c=state.club;
+ let teamStrength=c.strength+(Math.random()*8-4),opp=55+Math.random()*28;
+ let home=Math.random()<.5;let advantage=home?3:-2;
+ let chance=Math.max(.12,Math.min(.82,.5+(teamStrength+advantage-opp)/75));
+ let win=Math.random()<chance,draw=!win&&Math.random()<.27;
+ let gf=win?1+Math.floor(Math.random()*3):draw?Math.floor(Math.random()*2):Math.floor(Math.random()*2);
+ let ga=win?Math.floor(Math.random()*2):draw?gf:1+Math.floor(Math.random()*2);
+ let rating=6.0+Math.random()*2.8+(win?.2:0);
+ p.apps++;if(Math.random()<.28){p.goals++;if(p.goals===1)state.achievements.push("İlk gol")}
+ if(Math.random()<.22)p.assists++;
+ let result=gf>ga?"Galibiyet":gf===ga?"Beraberlik":"Mağlubiyet";
+ state.history.push({event:`${result} ${gf}-${ga}`,club:c.name,season:p.season});
+ if(state.history.length>30)state.history.shift();
+ save();
+ alert(`${c.name} ${gf} - ${ga} Rakip\n${result}\nMaç puanın: ${rating.toFixed(1)}\nGol: ${p.goals} · Asist: ${p.assists}`);
+ render();
+}
+function resetGame(){if(confirm("Mevcut kariyer silinsin ve yeni oyuncu oluşturulsun mu?")){localStorage.removeItem("fl_proto_save");state=null;render()}}
+render();
+</script>
+</body></html>
